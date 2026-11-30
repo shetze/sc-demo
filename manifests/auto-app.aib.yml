@@ -87,6 +87,8 @@ content:
       text: |
         D /run/ipc/auto-apps-controller 0700 root root -
         L /run/auto-apps-controller - - - - /run/ipc/auto-apps-controller
+        D /run/ipc/auto-apps-qm-agent 0700 root root -
+        L /run/auto-apps-qm-agent - - - - /run/ipc/auto-apps-qm-agent
     - path: /etc/containers/systemd/qm.container.d/vsomeip-qm.conf
       text: |
         [Container]
@@ -94,6 +96,7 @@ content:
         Volume=/run/vsomeip/:/run/vsomeip/
         Volume=/run/dlt/:/run/dlt/
         Volume=/run/auto-apps-controller/:/run/auto-apps-controller/
+        Volume=/run/auto-apps-qm-agent/:/run/auto-apps-qm-agent/
     - path: /usr/lib/systemd/system/dlt.service
       text: |
         [Unit]
