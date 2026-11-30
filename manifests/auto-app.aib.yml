@@ -146,6 +146,34 @@ content:
         
         [Install]
         WantedBy=sockets.target
+    - path: /usr/lib/systemd/system/controller.socket
+      text: |
+        [Unit]
+        Description=controller activation socket
+        After=systemd-tmpfiles-setup.service
+        
+        [Socket]
+        ListenStream=%t/auto-apps-controller/host.sock
+        SocketUser=routingmanagerd
+        SocketGroup=routingmanagerd
+        SELinuxContextFromNet=yes
+        
+        [Install]
+        WantedBy=sockets.target
+    - path: /usr/lib/systemd/system/qm-agent.socket
+      text: |
+        [Unit]
+        Description=qm-agent activation socket
+        After=systemd-tmpfiles-setup.service
+        
+        [Socket]
+        ListenStream=%t/auto-apps-qm-agent/qm.sock
+        SocketUser=routingmanagerd
+        SocketGroup=routingmanagerd
+        SELinuxContextFromNet=yes
+        
+        [Install]
+        WantedBy=sockets.target
     - path: /etc/containers/systemd/dlt.container
       text: |
         [Unit]
