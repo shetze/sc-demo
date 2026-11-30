@@ -154,8 +154,8 @@ content:
 
         [Socket]
         ListenStream=%t/auto-apps-controller/host.sock
-        SocketUser=routingmanagerd
-        SocketGroup=routingmanagerd
+        SocketUser=root
+        SocketGroup=root
         SELinuxContextFromNet=yes
 
         [Install]
@@ -168,8 +168,8 @@ content:
 
         [Socket]
         ListenStream=%t/auto-apps-qm-agent/qm.sock
-        SocketUser=routingmanagerd
-        SocketGroup=routingmanagerd
+        SocketUser=root
+        SocketGroup=root
         SELinuxContextFromNet=yes
 
         [Install]
