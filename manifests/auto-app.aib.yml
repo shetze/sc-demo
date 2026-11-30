@@ -87,6 +87,13 @@ content:
       text: |
         D /run/ipc/auto-apps-controller 0700 root root -
         L /run/auto-apps-controller - - - - /run/ipc/auto-apps-controller
+    - path: /etc/containers/systemd/qm.container.d/vsomeip-qm.conf
+      text: |
+        [Container]
+        Volume=/run/ipc/:/run/ipc/
+        Volume=/run/vsomeip/:/run/vsomeip/
+        Volume=/run/dlt/:/run/dlt/
+        Volume=/run/auto-apps-controller/:/run/auto-apps-controller/
     - path: /usr/lib/systemd/system/dlt.service
       text: |
         [Unit]
@@ -136,12 +143,6 @@ content:
         
         [Install]
         WantedBy=sockets.target
-    - path: /etc/containers/systemd/qm.container.d/vsomeip-qm.conf
-      text: |
-        [Container]
-        Volume=/run/ipc/:/run/ipc/
-        Volume=/run/vsomeip/:/run/vsomeip/
-        Volume=/run/dlt/:/run/dlt/
     - path: /etc/containers/systemd/dlt.container
       text: |
         [Unit]
