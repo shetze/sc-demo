@@ -231,7 +231,7 @@ content:
         Description=Auto Apps restricted root systemd resource agent (DEMO)
         Wants=systemd-tmpfiles-setup.service
         After=systemd-tmpfiles-setup.service
-        Requires=qm-agent.socket
+        Requires=auto-apps-controller-host-agent.socket
 
         [Service]
         Type=simple
