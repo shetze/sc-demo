@@ -231,6 +231,7 @@ content:
         Description=Auto Apps restricted root systemd resource agent (DEMO)
         Wants=systemd-tmpfiles-setup.service
         After=systemd-tmpfiles-setup.service
+        Requires=qm-agent.socket
 
         [Service]
         Type=simple
@@ -252,6 +253,7 @@ content:
         Description=Auto Apps SOME/IP resource controller (root, ipc_t)
         Wants=routingmanagerd.service auto-apps-controller-host-agent.service
         After=routingmanagerd.service auto-apps-controller-host-agent.service
+        Requires=controller.socket
 
         [Container]
         Image=localhost/auto-apps
@@ -392,6 +394,10 @@ content:
   add_symlinks:
     - link: /etc/systemd/system/sockets.target.wants/routingmanagerd.socket
       target: /usr/lib/systemd/system/routingmanagerd.socket
+    - link: /etc/systemd/system/sockets.target.wants/controller.socket
+      target: /usr/lib/systemd/system/controller.socket
+    - link: /etc/systemd/system/sockets.target.wants/qm-agent.socket
+      target: /usr/lib/systemd/system/qm-agent.socket
   systemd:
     enabled_services:
       # Enable ssh daemon
