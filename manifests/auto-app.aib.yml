@@ -80,6 +80,13 @@ content:
       text: |
         D /run/ipc/dlt 01777 root root -
         L /run/dlt - - - - /run/ipc/dlt
+    # Controller talks to SOME/IP from an ipc_t root container, exactly like
+    # the Engine. Host systemd operations are delegated to a native helper;
+    # the Controller container never gets the host systemd D-Bus socket.
+    - path: /usr/lib/tmpfiles.d/auto-apps-controller.conf
+      text: |
+        D /run/ipc/auto-apps-controller 0700 root root -
+        L /run/auto-apps-controller - - - - /run/ipc/auto-apps-controller
     - path: /usr/lib/systemd/system/dlt.service
       text: |
         [Unit]
@@ -186,12 +193,6 @@ content:
         
         [Install]
         WantedBy=multi-user.target
-    # Controller talks to SOME/IP from an ipc_t root container, exactly like
-    # the Engine. Host systemd operations are delegated to a native helper;
-    # the Controller container never gets the host systemd D-Bus socket.
-    - path: /usr/lib/tmpfiles.d/auto-apps-controller.conf
-      text: |
-        d /run/ipc/auto-apps-controller 0700 root root -
     - path: /etc/systemd/system/auto-apps-controller-host-agent.service
       text: |
         [Unit]
